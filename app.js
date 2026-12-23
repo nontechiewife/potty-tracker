@@ -227,8 +227,9 @@ const paint = async o => {
     box(x, 1300, 300, 170, 40, '#fff'); put(n, x + 150, 1390, 82, ink, 0, 260);
     g.font = '800 36px "Baloo 2",sans-serif'; g.fillStyle = ink; g.fillText(l, x + 150, 1444);
   });
-  put('Tumhara pati kitne minute?', 540, 1555, 62, ink);
-  put([HANDLE, site].filter(Boolean).join('  |  '), 540, 1640, 56, '#fff', 14);
+  put('Tumhara pati kitne minute?', 540, 1545, 60, ink);
+  put(HANDLE, 540, 1622, 66, '#fff', 15);
+  if (site) put(site, 540, 1684, 44, ink);
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/png'));
 };
 
