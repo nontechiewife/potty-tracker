@@ -1,6 +1,6 @@
 # Potty Tracker
 
-Pati ka bathroom timer. Made by [@nontechiewife](https://www.instagram.com/nontechiewife/).
+The husband bathroom timer. Made by [@nontechiewife](https://www.instagram.com/nontechiewife/).
 
 Live: https://nontechiewife.github.io/potty-tracker/
 

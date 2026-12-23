@@ -2,12 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Potty Tracker: pati ka bathroom timer</title>
-<meta name="description" content="Patidev bathroom mein kitni der se hai? Timer chalao, Bahar aao dabao, poora hisaab rakho.">
+<title>Potty Tracker: the husband bathroom timer</title>
+<meta name="description" content="How long has your husband been in the bathroom? Start the timer, sound the alarm, share his report card.">
 <meta name="theme-color" content="#ff5fa8">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Potty Tracker">
-<meta property="og:description" content="Patidev bathroom mein kitni der se hai? Ab sab track hoga.">
+<meta property="og:description" content="How long has your husband been in there? Now you can track it.">
 <meta property="og:image" content="https://nontechiewife.github.io/potty-tracker/og.png">
 <meta property="og:url" content="https://nontechiewife.github.io/potty-tracker/">
 <link rel="canonical" href="https://nontechiewife.github.io/potty-tracker/">
@@ -47,7 +47,7 @@ svg{display:block;overflow:visible}
 </style>
 <section class="s" id="start">
   <h1>Potty Tracker</h1>
-  <button id="hb" aria-label="Purana hisaab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8M12 21V3M20 21v-12" stroke="#2b1038" stroke-width="5" stroke-linecap="round"/></svg></button>
+  <button id="hb" aria-label="History" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8M12 21V3M20 21v-12" stroke="#2b1038" stroke-width="5" stroke-linecap="round"/></svg></button>
   <svg viewBox="0 0 320 380" role="img" aria-label="A smirking poop in sunglasses and a crown, sitting on a toilet">
     <defs>
       <g id="poo" stroke="#2b1038" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
@@ -131,12 +131,12 @@ svg{display:block;overflow:visible}
 </section>
 
 <section class="s" id="sach" hidden>
-  <h2>Timer bhool gaye the?</h2>
+  <h2>Forgot to stop the timer?</h2>
   <svg viewBox="30 -30 260 240" aria-hidden="true"><use href="#poo"/></svg>
-  <p class="note">Asli time kitna tha?</p>
-  <div class="len"><button id="less" aria-label="Ek minute kam">&minus;</button><input id="len" type="number" inputmode="numeric" min="1" max="600" aria-label="Kitne minute"><span>minute</span><button id="plus" aria-label="Ek minute zyada">+</button></div>
-  <button class="btn" id="haan">Theek hai</button>
-  <button class="link" id="oops">Galti se shuru hua, mat likho</button>
+  <p class="note">How long was it really?</p>
+  <div class="len"><button id="less" aria-label="One minute less">&minus;</button><input id="len" type="number" inputmode="numeric" min="1" max="600" aria-label="Minutes"><span>minutes</span><button id="plus" aria-label="One minute more">+</button></div>
+  <button class="btn" id="haan">Save</button>
+  <button class="link" id="oops">Started by mistake, don’t save</button>
 </section>
 
 <section class="s" id="natija" hidden>
@@ -151,26 +151,26 @@ svg{display:block;overflow:visible}
 </section>
 
 <section class="s" id="wrap" hidden>
-  <div class="top"><h2>Report card</h2><button class="link" id="wbk">Wapas</button></div>
+  <div class="top"><h2>Report card</h2><button class="link" id="wbk">Back</button></div>
   <div class="reel" id="cards" tabindex="0" aria-label="Report cards"></div>
-  <p class="note" id="swipe" hidden>Swipe karo: hafte ka report bhi hai</p>
-  <div class="tag"><button class="big" id="tagme" aria-label="@nontechiewife copy karo">@nontechiewife</button></div>
+  <p class="note" id="swipe" hidden>Swipe for the weekly report</p>
+  <div class="tag"><button class="big" id="tagme" aria-label="Copy @nontechiewife">@nontechiewife</button></div>
   <div class="apps"><button class="btn" id="post">Instagram</button><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
 </section>
 
 <section class="s" id="hisaab" hidden>
-  <div class="top"><h2><span id="hname">Patidev</span> ka hisaab</h2><button class="link" id="bk">Wapas</button></div>
-  <div class="box" id="hint" hidden><p id="htext"></p><button class="link" id="inst" hidden>Phone mein daalo</button></div>
-  <div class="box"><p class="note">Pichle 7 din, minute mein</p><div class="bars" id="bars"></div></div>
-  <div class="st"><div><span class="big" id="h1">0</span>is hafte</div><div><span class="big" id="h2">0</span>trips</div><div><span class="big" id="h3">0</span>sabse lamba</div></div>
-  <button class="btn" id="new">Nayi potty shuru</button>
-  <button class="btn" id="week" hidden>Hafte ka report card</button>
-  <div class="box"><p id="empty">Abhi kuch nahi hai. Jaise hi woh andar jaye, timer chalao.</p><ul id="log"></ul><button class="link" id="all" hidden>Aur dikhao</button></div>
-  <details class="box" id="addbox"><summary>Timer bhool gaye?</summary>
-    <form class="f" id="add"><label>Kab gaya tha<input id="at" type="datetime-local" required></label><label>Kitne minute<input id="am" type="number" inputmode="numeric" min="1" max="600" required></label><button class="btn">Add karo</button></form>
+  <div class="top"><h2><span id="hname">Patidev</span>’s history</h2><button class="link" id="bk">Back</button></div>
+  <div class="box" id="hint" hidden><p id="htext"></p><button class="link" id="inst" hidden>Add to phone</button></div>
+  <div class="box"><p class="note">Last 7 days, in minutes</p><div class="bars" id="bars"></div></div>
+  <div class="st"><div><span class="big" id="h1">0</span>last 7 days</div><div><span class="big" id="h2">0</span>trips</div><div><span class="big" id="h3">0</span>longest ever</div></div>
+  <button class="btn" id="new">Shuru karo</button>
+  <button class="btn" id="week" hidden>Weekly report card</button>
+  <div class="box"><p id="empty">Nothing here yet. Start the timer the moment he goes in.</p><ul id="log"></ul><button class="link" id="all" hidden>Show more</button></div>
+  <details class="box" id="addbox"><summary>Forgot to time one?</summary>
+    <form class="f" id="add"><label>When did he go in?<input id="at" type="datetime-local" required></label><label>How many minutes?<input id="am" type="number" inputmode="numeric" min="1" max="600" required></label><button class="btn">Add</button></form>
   </details>
   <details class="box"><summary>Settings</summary>
-    <div class="f"><label>Uska naam<input id="name" type="text" maxlength="12" autocomplete="off"></label><label class="ck"><input id="sound" type="checkbox">Bahar aao pe khat-khat</label><p>Hisaab sirf is phone mein rehta hai, hamare paas nahi aata. Hum sirf visits aur button taps ginte hain, bina naam ya time ke. Browser ka data clear kiya toh yeh bhi jayega. Reels ka number andaza hai.</p><button class="link danger" id="wipe">Sab delete karo</button></div>
+    <div class="f"><label>His name<input id="name" type="text" maxlength="12" autocomplete="off"></label><label class="ck"><input id="sound" type="checkbox">Knocking sound with the alarm</label><p>The history stays on this phone and never reaches us. We only count visits and button taps, without names or times. Clearing your browser data deletes the history too. The number of reels is a guess.</p><button class="link danger" id="wipe">Delete everything</button></div>
   </details>
   <p class="by"><a href="https://www.instagram.com/nontechiewife/" target="_blank" rel="noopener">Made by @nontechiewife</a></p>
 </section>

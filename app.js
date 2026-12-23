@@ -38,7 +38,7 @@ const clean = d => {
 };
 let S = fresh();
 const load = () => { try { S = clean(JSON.parse(localStorage.getItem(KEY))); } catch (e) {} };
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Phone ne save nahi karne diya'); } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast('Your phone didn’t let us save this'); } };
 load();
 
 /* ---------- helpers ---------- */
@@ -147,10 +147,10 @@ const draw = {
   natija() {
     const e = last, others = S.log.filter(x => x !== e), m = mins(e.s);
     const record = others.length && others.every(x => x.s < e.s);
-    const v = record ? 'Naya record!' : m < 5 ? 'Speed record!' : m < 15 ? 'Chalo, maaf kiya' : m < 30 ? 'Bathroom ya cinema?' : 'Ab rent dena padega';
+    const v = record ? 'New record!' : m < 5 ? 'Speed record!' : m < 15 ? 'Okay, forgiven' : m < 30 ? 'Bathroom or cinema?' : 'Time to pay rent';
     $('verdict').textContent = v;
     $('ntime').textContent = span(e.s);
-    $('nsub').textContent = 'Lagbhag ' + reels(e.s) + ' reels dekhi';
+    $('nsub').textContent = 'About ' + reels(e.s) + (reels(e.s) === 1 ? ' reel' : ' reels') + ' watched';
   },
   wrap() { makeCards(); },
   hisaab() {
@@ -174,10 +174,10 @@ const draw = {
     $('h2').textContent = week.length;
     $('h3').textContent = S.log.length ? span(Math.max(...S.log.map(e => e.s))) : '0';
     list();
-    $('new').textContent = S.run ? 'Timer pe wapas' : 'Nayi potty shuru';
+    $('new').textContent = S.run ? 'Back to timer' : 'Shuru karo';
     $('name').value = S.name;
     $('sound').checked = S.sound;
-    $('wipe').textContent = 'Sab delete karo'; sure = false;
+    $('wipe').textContent = 'Delete everything'; sure = false;
     hint();
   }
 };
@@ -186,7 +186,7 @@ const draw = {
 let shown = 15;
 const when = t => {
   const d = new Date(t), y = new Date(); y.setDate(y.getDate() - 1);
-  const n = day(t) === day(Date.now()) ? 'Aaj' : day(t) === y.toDateString() ? 'Kal' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
+  const n = day(t) === day(Date.now()) ? 'Today' : day(t) === y.toDateString() ? 'Yesterday' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
   return n + ', ' + d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
 };
 const list = () => {
@@ -196,10 +196,10 @@ const list = () => {
     const li = document.createElement('li'), b = document.createElement('b'), s = document.createElement('span'), x = document.createElement('button');
     b.textContent = span(e.s);
     s.textContent = when(e.t);
-    x.className = 'link'; x.textContent = 'Hatao'; x.setAttribute('aria-label', 'Hatao: ' + when(e.t));
+    x.className = 'link'; x.textContent = 'Remove'; x.setAttribute('aria-label', 'Remove: ' + when(e.t));
     x.onclick = () => {
       S.log = S.log.filter(z => z !== e); save(); draw.hisaab();
-      toast('Hata diya', 'Wapas lao', () => { S.log.push(e); save(); if (!$('hisaab').hidden) draw.hisaab(); });
+      toast('Removed', 'Undo', () => { S.log.push(e); save(); if (!$('hisaab').hidden) draw.hisaab(); });
     };
     li.append(b, s, x);
     return li;
@@ -210,7 +210,7 @@ const list = () => {
 /* ---------- report cards (1080x1920 story images) ---------- */
 let cards = [], batch = 0;
 const site = /^https?:$/.test(location.protocol) && !/claude|localhost|127\.0\.0\.1/.test(location.host) ? (location.host + location.pathname).replace(/(index\.html)?$/, '').replace(/\/$/, '') : '';
-const persona = m => m < 5 ? 'Speed Raja' : m < 15 ? 'Sharif Patidev' : m < 30 ? 'Bathroom Philosopher' : m < 45 ? 'Commode ka Raja' : 'Bathroom ka Kirayedar';
+const persona = m => m < 5 ? 'Speed King' : m < 15 ? 'Model Husband' : m < 30 ? 'Bathroom Philosopher' : m < 45 ? 'King of the Commode' : 'Bathroom Tenant';
 
 // Everything that matters sits between y=230 and y=1660, clear of Instagram's story buttons.
 const paint = async o => {
@@ -240,7 +240,7 @@ const paint = async o => {
     box(x, 1300, 300, 170, 40, '#fff'); put(n, x + 150, 1390, 82, ink, 0, 260);
     g.font = '800 36px "Baloo 2",sans-serif'; g.fillStyle = ink; g.fillText(l, x + 150, 1444);
   });
-  put('Tumhara pati kitne minute?', 540, 1545, 60, ink);
+  put('How long does yours take?', 540, 1545, 60, ink);
   put(HANDLE, 540, 1622, 66, '#fff', 15);
   if (site) put(site, 540, 1684, 44, ink);
   return new Promise((ok, no) => c.toBlob(b => b ? ok(b) : no(new Error('blob')), 'image/png'));
@@ -252,16 +252,16 @@ const makeCards = async () => {
   $('cards').replaceChildren(); $('post').disabled = true;
   if (last) {
     const m = mins(last.s), nth = S.log.filter(e => day(e.t) === day(last.t) && e.t <= last.t).length, chai = Math.floor(m / 5);
-    list.push({ bg: ['#ff5fa8', '#ff7dba'], head: S.name + ' ka', time: span(last.s), type: persona(m),
-      stats: [[String(reels(last.s)), 'reels dekhi'], [String(chai), 'chai ban jaati'], ['#' + nth, 'trip aaj ki']],
-      alt: S.name + ' ka potty report: ' + span(last.s) });
+    list.push({ bg: ['#ff5fa8', '#ff7dba'], head: S.name + '’s', time: span(last.s), type: persona(m),
+      stats: [[String(reels(last.s)), 'reels watched'], [String(chai), 'chais missed'], ['#' + nth, 'trip today']],
+      alt: S.name + '’s potty report: ' + span(last.s) });
   }
   if (week.length > 1) {
-    list.push({ bg: ['#6fd6ff', '#93e2ff'], head: S.name + ' ka 7 din ka', time: span(sum(week)), type: persona(mins(sum(week) / week.length)),
-      stats: [[String(week.length), 'trips'], [span(sum(week) / week.length), 'average'], [span(Math.max(...week.map(e => e.s))), 'sabse lamba']],
-      alt: S.name + ' ka 7 din ka potty report: ' + span(sum(week)) });
+    list.push({ bg: ['#6fd6ff', '#93e2ff'], head: S.name + '’s 7-day', time: span(sum(week)), type: persona(mins(sum(week) / week.length)),
+      stats: [[String(week.length), 'trips'], [span(sum(week) / week.length), 'average'], [span(Math.max(...week.map(e => e.s))), 'longest']],
+      alt: S.name + '’s 7-day potty report: ' + span(sum(week)) });
   }
-  const link = c => 'https://wa.me/?text=' + encodeURIComponent(c.alt + '. ' + c.type + '! Tumhara pati kitne minute?' + (site ? ' https://' + site + '/?ref=whatsapp' : ''));
+  const link = c => 'https://wa.me/?text=' + encodeURIComponent(c.alt + '. ' + c.type + '! How long does yours take?' + (site ? ' https://' + site + '/?ref=whatsapp' : ''));
   $('wa').href = link(list[0]);
   try {
     await Promise.all([document.fonts.load('80px "Bagel Fat One"'), document.fonts.load('800 40px "Baloo 2"')]);
@@ -272,7 +272,7 @@ const makeCards = async () => {
     $('cards').scrollLeft = 0; $('post').disabled = false;
     $('swipe').hidden = cards.length < 2;
     track('card-made');
-  } catch (e) { if (mine === batch) toast('Card nahi bana. Wapas jaake phir try karo.'); }
+  } catch (e) { if (mine === batch) toast('The card didn’t load. Go back and try again.'); }
 };
 const current = () => {
   const box = $('cards'), mid = box.scrollLeft + box.clientWidth / 2;
@@ -291,8 +291,8 @@ $('post').onclick = async () => {                          // image only, or Ins
   if (canSend({ files: [c.file] })) {
     try { await navigator.share({ files: [c.file] }); track('share-completed'); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
-  if (self !== top) return toast('Preview mein Instagram nahi khulta, live site pe khulega');
-  if (inApp) return toast('Card ko daba ke rakho, phir story pe daalo');
+  if (self !== top) return toast('Instagram doesn’t open in the preview, only on the live site');
+  if (inApp) return toast('Press and hold the card to save it, then add it to your story');
   // No share list on this browser: keep the image, then open Instagram's story camera (or the site on a computer).
   const a = document.createElement('a');
   a.href = c.url; a.download = 'potty-report.png'; a.click();
@@ -305,7 +305,7 @@ $('wa').onclick = e => {
   e.preventDefault();
   navigator.share(d).then(() => track('share-completed')).catch(x => { if (x.name !== 'AbortError') location.href = $('wa').href; });
 };
-$('tagme').onclick = async () => { track('handle-copied'); try { await navigator.clipboard.writeText(HANDLE); toast('Copy ho gaya. Story mein paste karo.'); } catch (e) { toast('Story mein likho: ' + HANDLE); } };
+$('tagme').onclick = async () => { track('handle-copied'); try { await navigator.clipboard.writeText(HANDLE); toast('Copied. Paste it in your story.'); } catch (e) { toast('Tag us in your story: ' + HANDLE); } };
 document.querySelector('.by a').addEventListener('click', () => track('profile-opened'));
 $('share').onclick = () => go('wrap');
 $('week').onclick = () => { last = null; go('wrap'); };
@@ -318,8 +318,8 @@ const ios = /iPhone|iPad/.test(navigator.userAgent);
 const installed = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); prompt = e; hint(); });
 const hint = () => {
-  const t = installed || self !== top ? '' : inApp ? 'Yeh Instagram ke andar khula hai. Hisaab save rakhna hai toh menu (teen dots) se browser mein kholo.'
-    : prompt ? 'Isse app ki tarah phone mein rakh lo.' : ios ? 'App ki tarah rakhna hai? Safari mein Share dabao, phir "Add to Home Screen". Wahan hisaab naye sire se shuru hoga.' : '';
+  const t = installed || self !== top ? '' : inApp ? 'You’re inside Instagram. To keep your history, open this in your browser from the menu (three dots).'
+    : prompt ? 'Keep this on your phone like an app.' : ios ? 'Want it as an app? In Safari, tap Share, then "Add to Home Screen". The history starts fresh there.' : '';
   $('hint').hidden = !t; $('htext').textContent = t; $('inst').hidden = !prompt || inApp;
 };
 $('inst').onclick = async () => { const p = prompt; prompt = null; p.prompt(); await p.userChoice; hint(); };
@@ -378,16 +378,16 @@ $('all').onclick = () => { shown += 50; list(); };
 $('add').onsubmit = ev => {
   ev.preventDefault();
   const t = new Date($('at').value).getTime(), m = parseInt($('am').value, 10);
-  if (!(t <= Date.now())) return toast('Time galat hai. Future ki potty nahi chalegi.');
-  if (!(m >= 1 && m <= 600)) return toast('1 se 600 minute ke beech likho');
+  if (!(t <= Date.now())) return toast('Check the time. No potties from the future.');
+  if (!(m >= 1 && m <= 600)) return toast('Enter 1 to 600 minutes');
   S.log.push({ t, s: m * 60 }); save();
-  $('add').reset(); $('addbox').open = false; draw.hisaab(); toast('Add ho gaya');
+  $('add').reset(); $('addbox').open = false; draw.hisaab(); toast('Added');
 };
 $('name').onchange = () => { S.name = $('name').value.trim().slice(0, 12) || 'Patidev'; save(); $('name').value = $('hname').textContent = S.name; };
 $('sound').onchange = () => { S.sound = $('sound').checked; save(); };
 $('wipe').onclick = () => {
-  if (!sure) { sure = true; $('wipe').textContent = 'Pakka? Wapas nahi aayega'; return; }
-  const n = S.name, s = S.sound; S = fresh(); S.name = n; S.sound = s; last = null; save(); draw.hisaab(); toast('Sab saaf');
+  if (!sure) { sure = true; $('wipe').textContent = 'Sure? This can’t be undone'; return; }
+  const n = S.name, s = S.sound; S = fresh(); S.name = n; S.sound = s; last = null; save(); draw.hisaab(); toast('All cleared');
 };
 
 setInterval(() => {
