@@ -1,4 +1,4 @@
-const C='potty-v10',F=['./','app.css','app.js','fonts/bagel.woff2','fonts/baloo-600.woff2','fonts/baloo-800.woff2','icon-192.png','manifest.webmanifest'];
+const C='potty-v11',F=['./','app.css','app.js','fonts/bagel.woff2','fonts/baloo-600.woff2','fonts/baloo-800.woff2','icon-192.png','manifest.webmanifest'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Network first, so a new upload shows straight away; saved copy when offline.

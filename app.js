@@ -12,6 +12,19 @@ const HANDLE = '@nontechiewife';
 const demo = location.hash === '#demo';
 let demoT = 0;
 
+/* ---------- anonymous counts (GoatCounter): event names only, never names or times ---------- */
+// #demo is not counted. Opening the site once with #owner stops counting this browser.
+if (location.hash === '#owner') try { localStorage.setItem('skipgc', 't'); } catch (e) {}
+if (demo) window.goatcounter = { no_onload: true };
+const waiting = [];
+const track = name => {
+  if (demo) return;
+  const g = window.goatcounter;
+  if (!g || !g.count) { waiting.push(name); return; }
+  try { g.count({ path: name, title: name.replace(/-/g, ' '), event: true }); } catch (e) {}
+};
+addEventListener('load', () => waiting.splice(0).forEach(track));
+
 /* ---------- saved data ---------- */
 const fresh = () => ({ name: 'Patidev', sound: true, run: null, log: [] });
 const clean = d => {
@@ -248,7 +261,7 @@ const makeCards = async () => {
       stats: [[String(week.length), 'trips'], [span(sum(week) / week.length), 'average'], [span(Math.max(...week.map(e => e.s))), 'sabse lamba']],
       alt: S.name + ' ka 7 din ka potty report: ' + span(sum(week)) });
   }
-  const link = c => 'https://wa.me/?text=' + encodeURIComponent(c.alt + '. ' + c.type + '! Tumhara pati kitne minute?' + (site ? ' https://' + site : ''));
+  const link = c => 'https://wa.me/?text=' + encodeURIComponent(c.alt + '. ' + c.type + '! Tumhara pati kitne minute?' + (site ? ' https://' + site + '/?ref=whatsapp' : ''));
   $('wa').href = link(list[0]);
   try {
     await Promise.all([document.fonts.load('80px "Bagel Fat One"'), document.fonts.load('800 40px "Baloo 2"')]);
@@ -258,6 +271,7 @@ const makeCards = async () => {
     $('cards').replaceChildren(...cards.map(c => { const im = new Image(); im.src = c.url; im.alt = c.alt; return im; }));
     $('cards').scrollLeft = 0; $('post').disabled = false;
     $('swipe').hidden = cards.length < 2;
+    track('card-made');
   } catch (e) { if (mine === batch) toast('Card nahi bana. Wapas jaake phir try karo.'); }
 };
 const current = () => {
@@ -272,9 +286,10 @@ const canSend = d => self === top && navigator.canShare && navigator.canShare(d)
 $('post').onclick = async () => {                          // image only, or Instagram may not be offered
   const c = current();
   if (!c) return;
+  track('tap-instagram');
   try { navigator.clipboard.writeText(HANDLE).catch(() => {}); } catch (e) {}   // ready to paste as the tag
   if (canSend({ files: [c.file] })) {
-    try { return await navigator.share({ files: [c.file] }); } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.share({ files: [c.file] }); track('share-completed'); return; } catch (e) { if (e.name === 'AbortError') return; }
   }
   if (self !== top) return toast('Preview mein Instagram nahi khulta, live site pe khulega');
   if (inApp) return toast('Card ko daba ke rakho, phir story pe daalo');
@@ -283,13 +298,15 @@ $('post').onclick = async () => {                          // image only, or Ins
   a.href = c.url; a.download = 'potty-report.png'; a.click();
   setTimeout(() => { location.href = ios || /Android/.test(navigator.userAgent) ? 'instagram://story-camera' : 'https://www.instagram.com/'; }, 900);
 };
-$('wa').onclick = e => {                                   // image with a caption and link; otherwise a plain WhatsApp link
+$('wa').onclick = e => {
+  track('tap-whatsapp');                                  // image with a caption and link; otherwise a plain WhatsApp link
   const c = current(), d = c && { files: [c.file], text: decodeURIComponent($('wa').href.split('text=')[1]) };
   if (!d || !canSend(d)) return;
   e.preventDefault();
-  navigator.share(d).catch(x => { if (x.name !== 'AbortError') location.href = $('wa').href; });
+  navigator.share(d).then(() => track('share-completed')).catch(x => { if (x.name !== 'AbortError') location.href = $('wa').href; });
 };
-$('tagme').onclick = async () => { try { await navigator.clipboard.writeText(HANDLE); toast('Copy ho gaya. Story mein paste karo.'); } catch (e) { toast('Story mein likho: ' + HANDLE); } };
+$('tagme').onclick = async () => { track('handle-copied'); try { await navigator.clipboard.writeText(HANDLE); toast('Copy ho gaya. Story mein paste karo.'); } catch (e) { toast('Story mein likho: ' + HANDLE); } };
+document.querySelector('.by a').addEventListener('click', () => track('profile-opened'));
 $('share').onclick = () => go('wrap');
 $('week').onclick = () => { last = null; go('wrap'); };
 $('wbk').onclick = () => go(last ? 'natija' : 'hisaab');
@@ -310,7 +327,7 @@ $('inst').onclick = async () => { const p = prompt; prompt = null; p.prompt(); a
 /* ---------- buttons ---------- */
 let demoN = 0, sure = false;
 $('b1').onclick = () => {
-  if (!demo) { last = null; S.run = { t: Date.now(), n: 0, snooze: 0, end: 0 }; save(); }
+  if (!demo) { last = null; S.run = { t: Date.now(), n: 0, snooze: 0, end: 0 }; save(); track('timer-started'); }
   go('report');
 };
 $('b2').onclick = () => go('alarm');
@@ -335,7 +352,7 @@ const finish = () => {
   if (!S.run) return go('start');
   const v = parseInt($('len').value, 10), m = Math.min(600, Math.max(1, v || 1));
   last = { t: S.run.t, s: v && $('len').value === $('len').defaultValue && elapsed() <= 36000 ? Math.max(1, elapsed()) : m * 60 };
-  S.log.push(last); S.run = null; save();
+  S.log.push(last); S.run = null; save(); track('trip-finished');
   go('natija');
 };
 $('haan').onclick = finish;
