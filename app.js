@@ -89,7 +89,7 @@ const knock = () => {
 const publicCount = async () => {
   for (const [path, one, many] of [['timer-started', 'potty timed', 'potties timed'], ['/potty-tracker/', 'visit so far', 'visits so far']]) {
     try {
-      const r = await fetch('https://nontechiewife.goatcounter.com/counter/' + encodeURIComponent(path) + '.json');
+      const r = await fetch('https://nontechiewife.goatcounter.com/counter/' + encodeURIComponent(path) + '.json?t=' + Math.floor(Date.now() / 6e5));   // new address every 10 minutes, so no stale browser copy
       if (!r.ok) continue;
       const n = parseInt(String((await r.json()).count).replace(/\D/g, ''), 10);
       if (!(n >= 1)) continue;
