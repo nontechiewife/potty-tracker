@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Potty Tracker: pati ka bathroom timer</title>
+<meta name="description" content="Patidev bathroom mein kitni der se hai? Timer chalao, Bahar aao dabao, poora hisaab rakho.">
+<meta name="theme-color" content="#ff5fa8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Potty Tracker">
+<meta property="og:description" content="Patidev bathroom mein kitni der se hai? Ab sab track hoga.">
+<meta property="og:image" content="https://nontechiewife.github.io/potty-tracker/og.png">
+<meta property="og:url" content="https://nontechiewife.github.io/potty-tracker/">
+<link rel="canonical" href="https://nontechiewife.github.io/potty-tracker/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="Potty Tracker">
+<meta name="claude:search" content="A working phone app called Potty Tracker, in Hinglish. Start the timer when your husband goes in, sound the Bahar aao alarm, get a shareable report card, and see a weekly history. Loud pink, yellow and sky-blue cartoon look with a smirking poop mascot in sunglasses.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--pink:#ff5fa8;--sun:#ffd12e;--sky:#6fd6ff;--ink:#2b1038;--poo:#8a4b25;--red:#f5333f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--pink);color:var(--ink);font:600 18px/1.3 "Baloo 2",system-ui,sans-serif;overflow-x:clip;user-select:none;-webkit-user-select:none}
+h1,h2,.big,.btn{font-family:"Bagel Fat One","Baloo 2",system-ui,sans-serif;font-weight:400;margin:0;line-height:1}
+.s{height:100vh;height:100dvh;min-height:560px;padding:20px 20px 24px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:14px;text-align:center;overflow:hidden;position:relative}
+.s[hidden]{display:none}
+.s>*{width:100%;max-width:440px;flex-shrink:0}
+.s>svg{flex-shrink:1;min-height:70px}
+.btn{display:block;border:5px solid var(--ink);border-radius:28px;background:var(--sun);color:var(--ink);font-size:34px;padding:18px 16px;min-height:76px;box-shadow:0 9px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translateY(8px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible{outline:5px solid #fff;outline-offset:3px}
+svg{display:block;overflow:visible}
+@keyframes bob{50%{transform:translateY(-12px) rotate(3deg)}}
+@keyframes wig{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<style>
+#start{background:repeating-conic-gradient(from 0deg at 50% 52%,#ff5fa8 0 15deg,#ff7dba 15deg 30deg)}
+#start h1{font-size:clamp(62px,19vw,88px);color:#fff;-webkit-text-stroke:12px var(--ink);paint-order:stroke fill;transform:rotate(-4deg);padding-top:14px;line-height:.92}
+#start svg{height:52vh;height:52dvh;max-height:470px}
+#mas{animation:bob 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+</style>
+<section class="s" id="start">
+  <h1>Potty Tracker</h1>
+  <button id="hb" aria-label="Purana hisaab" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21v-8M12 21V3M20 21v-12" stroke="#2b1038" stroke-width="5" stroke-linecap="round"/></svg></button>
+  <svg viewBox="0 0 320 380" role="img" aria-label="A smirking poop in sunglasses and a crown, sitting on a toilet">
+    <defs>
+      <g id="poo" stroke="#2b1038" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M160 34c-4 22-34 24-38 48-26 2-40 22-34 42-28 4-42 28-32 50 8 20 30 26 104 26s96-6 104-26c10-22-4-46-32-50 6-20-8-40-34-42 6-22-14-40-38-48z" fill="#8a4b25"/>
+        <path d="M106 124c30 10 78 10 108 0M128 82c18 7 46 7 64 0" fill="none" stroke-width="6"/>
+        <path d="M78 116h72v14c0 22-14 34-34 34s-38-14-38-36zM170 116h72v12c0 22-18 36-38 36s-34-12-34-34zM150 122h20" fill="#2b1038"/>
+        <path d="M94 128l14 20M186 128l14 20" stroke="#6fd6ff" stroke-width="7"/>
+        <path d="M132 178c18 12 40 8 56-8" fill="none"/>
+        <path d="M118 36l-6-42 28 20 20-30 20 30 28-20-6 42z" fill="#ffd12e"/>
+      </g>
+    </defs>
+    <g stroke="#2b1038" stroke-width="8" stroke-linejoin="round">
+      <rect x="66" y="118" width="188" height="120" rx="18" fill="#6fd6ff"/>
+      <path d="M118 300h84l16 72H102z" fill="#e6f7ff"/>
+      <path d="M44 240h232c0 52-46 84-116 84S44 292 44 240z" fill="#fff"/>
+    </g>
+    <g id="mas"><use href="#poo" y="40"/></g>
+    <rect x="28" y="224" width="264" height="32" rx="16" fill="#fff" stroke="#2b1038" stroke-width="8"/>
+  </svg>
+  <button class="btn" id="b1">Shuru karo</button>
+</section>
+
+<style>
+#report{background:var(--sun)}
+#report h2{font-size:clamp(34px,10.5vw,46px);padding-top:10px}
+.live{display:inline-block;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:99px;padding:2px 18px;font-weight:800;font-size:20px;animation:wig 1s infinite}
+#time{font-size:clamp(76px,min(28vw,16vh),124px);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;font-variant-numeric:tabular-nums;white-space:nowrap}
+#report svg{height:25vh;height:25dvh;max-height:230px}
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.st div{border:5px solid var(--ink);border-radius:22px;background:#fff;padding:10px 4px 6px;line-height:1.1;font-size:16px}
+.st .big{display:block;font-size:36px;margin-bottom:4px}
+#report .btn{background:var(--red);color:#fff;font-size:38px}
+.ht{animation:up 1.8s linear infinite}.ht:nth-of-type(2){animation-delay:.9s}
+@keyframes up{0%{transform:none;opacity:0}20%{opacity:1}100%{transform:translate(18px,-64px);opacity:0}}
+</style>
+<section class="s" id="report" hidden>
+  <div><span class="live">Live from bathroom</span><h2 id="who">Patidev andar hai</h2></div>
+  <svg viewBox="0 0 320 220" role="img" aria-label="A husband on the toilet, his face hidden behind his phone">
+    <g stroke="#2b1038" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+      <rect x="196" y="58" width="54" height="82" rx="10" fill="#6fd6ff"/>
+      <path d="M120 140h130c0 34-24 48-46 50l6 26h-60l4-28c-20-6-34-22-34-48z" fill="#fff"/>
+      <path d="M206 142c4-34 2-66-26-68-24 0-34 24-32 68z" fill="#ff5fa8"/>
+      <path d="M200 142h-86c-8 0-12 6-12 14v52" fill="none" stroke-width="34"/>
+      <path d="M200 142h-86c-8 0-12 6-12 14v24" fill="none" stroke="#e0a070" stroke-width="21"/>
+      <path d="M102 184v22" stroke="#6fd6ff" stroke-width="21"/>
+      <path d="M108 212H74" stroke-width="16"/>
+      <circle cx="172" cy="46" r="30" fill="#e0a070"/>
+      <path d="M144 34c4-28 60-30 60 14-14 0-20-8-24-16-10 6-22 6-36 2z" fill="#2b1038"/>
+      <path d="M176 96l-38 14-6-26" fill="none" stroke-width="24"/><path d="M176 96l-38 14-6-26" fill="none" stroke="#e0a070" stroke-width="11"/>
+      <rect x="112" y="24" width="32" height="58" rx="7" fill="#fff"/>
+    </g>
+    <g fill="#f5333f" stroke="#2b1038" stroke-width="4"><path class="ht" d="M84 70c-18-14-12-26-2-26 6 0 8 6 8 6s4-6 10-4c10 4 4 16-16 24z"/><path class="ht" d="M64 84c-18-14-12-26-2-26 6 0 8 6 8 6s4-6 10-4c10 4 4 16-16 24z"/></g>
+  </svg>
+  <div class="big" id="time">47:12</div>
+  <div class="st">
+    <div><span class="big" id="s1">4</span>trips aaj</div>
+    <div><span class="big" id="s2">86</span>reels dekhi</div>
+    <div><span class="big" id="s3">1</span>asli potty</div>
+  </div>
+  <button class="btn" id="b2">Bahar aao!</button>
+</section>
+
+<style>
+#alarm{background:var(--red);animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{background:#ff5fa8}}
+#alarm h2{font-size:clamp(70px,min(27vw,14vh),124px);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;line-height:.9;padding-top:16px;animation:wig .3s infinite}
+#alarm svg{height:32vh;height:32dvh;max-height:290px;animation:wig .25s infinite}
+#msg{font-size:clamp(30px,9vw,40px);background:#fff;border:6px solid var(--ink);border-radius:26px;padding:16px 12px;min-height:2.9em;display:grid;place-content:center}
+.two{display:grid;gap:18px}
+.two .btn{font-size:28px;min-height:64px;padding:12px}
+#done{background:var(--sky)}
+</style>
+<section class="s" id="alarm" hidden>
+  <h2>Bahar aao!</h2>
+  <svg viewBox="30 -30 260 240" aria-hidden="true"><use href="#poo"/></svg>
+  <div class="big" id="msg" aria-live="polite">47 minute ho gaye</div>
+  <div class="two">
+    <button class="btn" id="more">Bas 2 minute</button>
+    <button class="btn" id="done">Aa raha hoon</button>
+  </div>
+</section>
+
+<section class="s" id="sach" hidden>
+  <h2>Timer bhool gaye the?</h2>
+  <svg viewBox="30 -30 260 240" aria-hidden="true"><use href="#poo"/></svg>
+  <p class="note">Asli time kitna tha?</p>
+  <div class="len"><button id="less" aria-label="Ek minute kam">&minus;</button><input id="len" type="number" inputmode="numeric" min="1" max="600" aria-label="Kitne minute"><span>minute</span><button id="plus" aria-label="Ek minute zyada">+</button></div>
+  <button class="btn" id="haan">Theek hai</button>
+  <button class="link" id="oops">Galti se shuru hua, mat likho</button>
+</section>
+
+<section class="s" id="natija" hidden>
+  <h2 id="verdict"></h2>
+  <svg viewBox="30 -30 260 240" aria-hidden="true"><use href="#poo"/></svg>
+  <div><div class="big" id="ntime" aria-live="polite"></div><p id="nsub"></p></div>
+  <div class="len"><button id="nless" aria-label="One minute less">&minus;</button><span>Adjust time</span><button id="nplus" aria-label="One minute more">+</button></div>
+  <div class="two">
+    <button class="btn" id="share">Make report card</button>
+    <button class="btn" id="tohis">See full history</button>
+  </div>
+</section>
+
+<section class="s" id="wrap" hidden>
+  <div class="top"><h2>Report card</h2><button class="link" id="wbk">Wapas</button></div>
+  <div class="reel" id="cards" tabindex="0" aria-label="Report cards"></div>
+  <p class="note" id="swipe" hidden>Swipe karo: hafte ka report bhi hai</p>
+  <div class="tag"><button class="big" id="tagme" aria-label="@nontechiewife copy karo">@nontechiewife</button></div>
+  <div class="apps"><button class="btn" id="post">Instagram</button><a class="btn" id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a></div>
+</section>
+
+<section class="s" id="hisaab" hidden>
+  <div class="top"><h2><span id="hname">Patidev</span> ka hisaab</h2><button class="link" id="bk">Wapas</button></div>
+  <div class="box" id="hint" hidden><p id="htext"></p><button class="link" id="inst" hidden>Phone mein daalo</button></div>
+  <div class="box"><p class="note">Pichle 7 din, minute mein</p><div class="bars" id="bars"></div></div>
+  <div class="st"><div><span class="big" id="h1">0</span>is hafte</div><div><span class="big" id="h2">0</span>trips</div><div><span class="big" id="h3">0</span>sabse lamba</div></div>
+  <button class="btn" id="new">Nayi potty shuru</button>
+  <button class="btn" id="week" hidden>Hafte ka report card</button>
+  <div class="box"><p id="empty">Abhi kuch nahi hai. Jaise hi woh andar jaye, timer chalao.</p><ul id="log"></ul><button class="link" id="all" hidden>Aur dikhao</button></div>
+  <details class="box" id="addbox"><summary>Timer bhool gaye?</summary>
+    <form class="f" id="add"><label>Kab gaya tha<input id="at" type="datetime-local" required></label><label>Kitne minute<input id="am" type="number" inputmode="numeric" min="1" max="600" required></label><button class="btn">Add karo</button></form>
+  </details>
+  <details class="box"><summary>Settings</summary>
+    <div class="f"><label>Uska naam<input id="name" type="text" maxlength="12" autocomplete="off"></label><label class="ck"><input id="sound" type="checkbox">Bahar aao pe khat-khat</label><p>Hisaab sirf is phone mein rehta hai, hamare paas nahi aata. Browser ka data clear kiya toh yeh bhi jayega. Reels ka number andaza hai.</p><button class="link danger" id="wipe">Sab delete karo</button></div>
+  </details>
+  <p class="by"><a href="https://www.instagram.com/nontechiewife/" target="_blank" rel="noopener">Made by @nontechiewife</a></p>
+</section>
+
+<div id="toast" role="status" hidden><span id="ttext"></span><button class="link" id="tbtn"></button></div>
+<script src="app.js"></script>
+</body>
+</html>
