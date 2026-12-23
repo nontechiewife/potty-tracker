@@ -85,15 +85,16 @@ const knock = () => {
   } catch (e) {}
 };
 
-/* ---------- public count: the real number, shown only once it is worth showing ---------- */
-const SHOW_FROM = 65;
+/* ---------- public count: the real number from GoatCounter, up to 4 hours old ---------- */
 const publicCount = async () => {
-  for (const [path, label] of [['timer-started', 'potties timed'], ['/potty-tracker/', 'visits']]) {
+  for (const [path, one, many] of [['timer-started', 'potty timed', 'potties timed'], ['/potty-tracker/', 'visit so far', 'visits so far']]) {
     try {
       const r = await fetch('https://nontechiewife.goatcounter.com/counter/' + encodeURIComponent(path) + '.json');
       if (!r.ok) continue;
       const n = parseInt(String((await r.json()).count).replace(/\D/g, ''), 10);
-      if (n >= SHOW_FROM) { $('count').textContent = n.toLocaleString('en-IN') + ' ' + label; $('count').hidden = false; }
+      if (!(n >= 1)) continue;
+      $('count').textContent = n.toLocaleString('en-IN') + ' ' + (n === 1 ? one : many);
+      $('count').hidden = false;
       return;
     } catch (e) { return; }
   }
